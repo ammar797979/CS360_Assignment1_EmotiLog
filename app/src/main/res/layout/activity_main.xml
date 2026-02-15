@@ -1,0 +1,180 @@
+<LinearLayout
+    android:id="@+id/main"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_main"
+    android:padding="16dp">
+
+    <!-- Day/Date Title Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:gravity="center">
+
+        <Button
+            android:id="@+id/btnPrevDayDate"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:background="@android:color/transparent"
+            android:text="@string/left_arrow"
+            android:textColor="@color/white" />
+
+        <TextView
+            android:id="@+id/txtDayDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="8dp"
+            android:text="@string/day_date_placeholder"
+            android:textColor="@color/white"
+            android:textSize="24sp" />
+
+        <Button
+            android:id="@+id/btnNextDayDate"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:background="@android:color/transparent"
+            android:text="@string/right_arrow"
+            android:textColor="@color/white"/>
+    </LinearLayout>
+
+    <!-- Pie Chart -->
+    <com.github.mikephil.charting.charts.PieChart
+        android:id="@+id/pieChart"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="3"/>
+
+    <!-- Logging Console -->
+    <ScrollView
+        android:id="@+id/scrollable_console"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="3"
+        android:background="@color/console_background">
+
+        <TextView
+            android:id="@+id/txtConsole"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/console_text"
+            android:text="@string/console_lorem_ipsum"
+            android:typeface="monospace"
+            android:textSize="14sp"
+            android:padding="8dp"/>
+    </ScrollView>
+
+    <!-- Hint -->
+    <TextView
+        android:id="@+id/txtHint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/emoji_hold_hint"
+        android:textColor="@color/hint_grey"
+        android:gravity="center"
+        android:padding="4dp"/>
+
+    <!-- Emoji buttons -->
+    <GridLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:columnCount="4"
+        android:rowCount="2"
+        android:gravity="center"
+        android:layout_gravity="center"
+        android:useDefaultMargins="true"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp">
+
+        <TextView
+            android:id="@+id/btnEyebrow"
+            android:text="@string/emoji_eyebrow"
+            android:gravity="center"
+            android:textSize="28sp"
+            android:background="@drawable/emoji_outline"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="12dp"
+            android:layout_margin="12dp"/>
+
+        <TextView
+            android:id="@+id/btnSkull"
+            android:text="@string/emoji_skull"
+            android:gravity="center"
+            android:textSize="28sp"
+            android:background="@drawable/emoji_outline"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="12dp"
+            android:layout_margin="12dp"/>
+
+        <TextView
+            android:id="@+id/btnDuck"
+            android:text="@string/emoji_duck"
+            android:gravity="center"
+            android:textSize="28sp"
+            android:background="@drawable/emoji_outline"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="12dp"
+            android:layout_margin="12dp"/>
+
+        <TextView
+            android:id="@+id/btnSideEyes"
+            android:text="@string/emoji_side_eyes"
+            android:gravity="center"
+            android:textSize="28sp"
+            android:background="@drawable/emoji_outline"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="12dp"
+            android:layout_margin="12dp"/>
+
+        <TextView
+            android:id="@+id/btnHundred"
+            android:text="@string/emoji_hundred"
+            android:gravity="center"
+            android:textSize="28sp"
+            android:background="@drawable/emoji_outline"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="12dp"
+            android:layout_margin="12dp"/>
+
+        <TextView
+            android:id="@+id/btnIce"
+            android:text="@string/emoji_ice"
+            android:gravity="center"
+            android:textSize="28sp"
+            android:background="@drawable/emoji_outline"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="12dp"
+            android:layout_margin="12dp"/>
+
+        <TextView
+            android:id="@+id/btnSalute"
+            android:text="@string/emoji_salute"
+            android:gravity="center"
+            android:textSize="28sp"
+            android:background="@drawable/emoji_outline"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="12dp"
+            android:layout_margin="12dp"/>
+
+        <TextView
+            android:id="@+id/btnItalianHandGesture"
+            android:text="@string/emoji_italian_hand_gesture"
+            android:gravity="center"
+            android:textSize="28sp"
+            android:background="@drawable/emoji_outline"
+            android:layout_width="64dp"
+            android:layout_height="match_parent"
+            android:padding="12dp"
+            android:layout_margin="12dp"/>
+    </GridLayout>
+</LinearLayout>

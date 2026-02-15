@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">27100051-EmotiLog</string>
+    <string name="emoji_eyebrow">🤨</string>
+    <string name="emoji_skull">💀</string>
+    <string name="emoji_duck">🦆</string>
+    <string name="emoji_side_eyes">👀</string>
+    <string name="emoji_hundred">💯</string>
+    <string name="emoji_ice">🥶</string>
+    <string name="emoji_salute">🫡</string>
+    <string name="emoji_italian_hand_gesture">🤌</string>
+    <string name="pie_eyebrow">bruh</string>
+    <string name="pie_skull">ded</string>
+    <string name="pie_duck">quack</string>
+    <string name="pie_side_eyes">hmm</string>
+    <string name="pie_hundred">lesgo</string>
+    <string name="pie_ice">ice</string>
+    <string name="pie_salute">GAMMJMJ</string>
+    <string name="pie_italian_hand_gesture">perf</string>
+    <string name="emoji_hold_hint">Press and hold an emoji to see description</string>
+    <string name="console_lorem_ipsum">logs will show here\n</string>
+    <string name="right_arrow"><![CDATA[->]]></string>
+    <string name="day_date_placeholder">Today</string>
+    <string name="left_arrow"><![CDATA[<-]]></string>
+
+</resources>
