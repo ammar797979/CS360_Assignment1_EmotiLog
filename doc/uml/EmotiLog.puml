@@ -1,0 +1,76 @@
+@startuml
+skinparam classAttributeIconSize 0
+hide empty methods
+
+class MainActivity
+class EmotionLogsActivity
+class SummaryActivity
+class EmotionDbHelper
+class EmoticonCatalog
+class DateState
+class Emoticon
+class EmotionEvent
+class SummaryRow
+class SummaryAdapter
+
+MainActivity --> EmotionDbHelper : uses
+MainActivity --> DateState : uses
+MainActivity --> EmoticonCatalog : uses
+
+EmotionLogsActivity --> EmotionDbHelper : uses
+EmotionLogsActivity --> DateState : uses
+EmotionLogsActivity --> EmotionEvent : reads
+
+SummaryActivity --> EmotionDbHelper : uses
+SummaryActivity --> DateState : uses
+SummaryActivity --> EmoticonCatalog : uses
+SummaryActivity --> SummaryAdapter : uses
+SummaryActivity --> SummaryRow : builds
+
+SummaryAdapter --> SummaryRow : binds
+EmoticonCatalog --> Emoticon : returns
+
+note right of MainActivity
+  Main screen for logging and
+  viewing daily pie chart.
+end note
+
+note right of EmotionLogsActivity
+  Console-style event list for
+  selected day.
+end note
+
+note right of SummaryActivity
+  Summary rows (count/percent)
+  for selected day.
+end note
+
+note right of EmotionDbHelper
+  SQLite persistence layer.
+end note
+
+note right of DateState
+  Shared selected-day state.
+end note
+
+note right of EmoticonCatalog
+  Preset emoticon mappings.
+end note
+
+note right of Emoticon
+  Immutable resource mapping.
+end note
+
+note right of EmotionEvent
+  Logged event model.
+end note
+
+note right of SummaryRow
+  Summary row model.
+end note
+
+note right of SummaryAdapter
+  Binds summary rows.
+end note
+@enduml
+

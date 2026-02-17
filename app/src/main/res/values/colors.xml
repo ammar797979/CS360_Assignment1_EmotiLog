@@ -2,17 +2,22 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
     <color name="pie_blood_red">#8F0003</color>
     <color name="pie_rusty_spice">#C32C06</color>
     <color name="pie_burnt_caramel">#C96505</color>
     <color name="pie_forest_moss">#5D961D</color>
     <color name="pie_black_forest">#00390B</color>
+    <color name="pie_dark_teal">#054b5f</color>
     <color name="pie_dark_amethyst">#090438</color>
     <color name="pie_deep_purple">#63085B</color>
     <color name="pie_cherry_rose">#B0003C</color>
+
     <color name="background_main">#123242</color>
-    <color name="background_light">#56789A</color>
+    <color name="background_light">#36587A</color>
+
     <color name="console_background">#011222</color>
     <color name="console_text">#00FF00</color>
+
     <color name="hint_grey">#AAAAAA</color>
 </resources>

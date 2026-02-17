@@ -1,5 +1,6 @@
 <resources>
     <string name="app_name">27100051-EmotiLog</string>
+
     <string name="emoji_eyebrow">🤨</string>
     <string name="emoji_skull">💀</string>
     <string name="emoji_duck">🦆</string>
@@ -8,6 +9,9 @@
     <string name="emoji_ice">🥶</string>
     <string name="emoji_salute">🫡</string>
     <string name="emoji_italian_hand_gesture">🤌</string>
+    <string name="emoji_mercy_pls">🙏</string>
+    <string name="emoji_hold_hint">Press and hold an emoji to see description</string>
+
     <string name="pie_eyebrow">bruh</string>
     <string name="pie_skull">ded</string>
     <string name="pie_duck">quack</string>
@@ -16,10 +20,23 @@
     <string name="pie_ice">ice</string>
     <string name="pie_salute">GAMMJMJ</string>
     <string name="pie_italian_hand_gesture">perf</string>
-    <string name="emoji_hold_hint">Press and hold an emoji to see description</string>
-    <string name="console_lorem_ipsum">logs will show here\n</string>
+    <string name="pie_mercy_pls">maafi</string>
+
+    <string name="console_lorem_ipsum">No logs for this day yet.\n</string>
+    <string name="console_heading">Emotion Logs</string>
+
+    <string name="summary_heading">Summary</string>
+
     <string name="right_arrow"><![CDATA[->]]></string>
     <string name="day_date_placeholder">Today</string>
     <string name="left_arrow"><![CDATA[<-]]></string>
+
+    <string name="view_logs">View Logs</string>
+    <string name="view_summary">View Summary</string>
+
+    <string name="placeholder_emoji">😐</string>
+    <string name="placeholder_label">cooked</string>
+    <string name="placeholder_count">79</string>
+    <string name="placeholder_percent">50%</string>
 
 </resources>

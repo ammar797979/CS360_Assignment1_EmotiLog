@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_padding">16dp</dimen>
+    <dimen name="heading_size">28sp</dimen>
+
+    <dimen name="day_nav_button_size">64dp</dimen>
+    <dimen name="day_title_padding">8dp</dimen>
+    <dimen name="day_title_text_size">24sp</dimen>
+
+    <dimen name="grid_padding_vertical">8dp</dimen>
+    <dimen name="emoji_text_size">28sp</dimen>
+    <dimen name="emoji_padding">12dp</dimen>
+    <dimen name="emoji_margin">12dp</dimen>
+    <dimen name="emoji_fixed_width">64dp</dimen>
+    <dimen name="hint_padding">4dp</dimen>
+
+    <dimen name="console_text_size">14sp</dimen>
+    <dimen name="console_padding">8dp</dimen>
+
+    <dimen name="bottom_bar_padding">8dp</dimen>
+    <dimen name="bottom_bar_gap">8dp</dimen>
+    <dimen name="bottom_button_height">48dp</dimen>
+
+    <dimen name="list_padding">8dp</dimen>
+    <dimen name="empty_state_text_size">14sp</dimen>
+
+    <dimen name="summary_list_padding">12dp</dimen>
+    <dimen name="summary_row_padding_vertical">8dp</dimen>
+    <dimen name="summary_row_padding_horizontal">8dp</dimen>
+    <dimen name="summary_progress_height">48dp</dimen>
+    <dimen name="summary_row_gap">0dp</dimen>
+    <dimen name="summary_emoji_size">30sp</dimen>
+    <dimen name="summary_label_size">14sp</dimen>
+    <dimen name="summary_value_size">14sp</dimen>
+    <dimen name="summary_label_gap">8dp</dimen>
+    <dimen name="summary_value_gap">12dp</dimen>
+</resources>

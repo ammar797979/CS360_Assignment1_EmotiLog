@@ -1,13 +1,11 @@
 package com.example.a27100051_emotilog;
 
+import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
-import android.text.method.ScrollingMovementMethod;
 import android.view.View;
 import android.view.Window;
-import android.widget.ArrayAdapter;
 import android.widget.Button;
-import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -17,30 +15,32 @@ import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+
+import com.example.a27100051_emotilog.data.EmoticonCatalog;
+import com.example.a27100051_emotilog.data.EmotionDbHelper;
+import com.example.a27100051_emotilog.model.Emoticon;
+import com.example.a27100051_emotilog.util.DateState;
 import com.github.mikephil.charting.charts.PieChart;
 import com.github.mikephil.charting.components.Legend;
 import com.github.mikephil.charting.data.PieData;
 import com.github.mikephil.charting.data.PieDataSet;
 import com.github.mikephil.charting.data.PieEntry;
-import com.github.mikephil.charting.utils.ColorTemplate;
-
-import org.w3c.dom.Text;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Calendar;
-import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
+// Main screen: emoji logging + daily pie chart; load UI + delegate storage to DB helper
+// Central entry point / home page
+// Could move chart styling into a dedicated helper if it grows, felt too lazy to do it since I've already spent enough hours on this
+
 public class MainActivity extends AppCompatActivity {
-    private TextView txtConsole;
     private PieChart pieChart;
-    private Map<String, Map<String, Integer>> logsByDay = new HashMap<>();
-    private Calendar currentDay = Calendar.getInstance();
+    private EmotionDbHelper dbHelper;
+    private Calendar currentDay;
 
     private void setupEmoji(TextView button, String description) {
         button.setOnClickListener(v -> logEmotion(description));
@@ -50,19 +50,20 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
+    private long buildTimestampForSelectedDay() {
+        Calendar now = Calendar.getInstance();
+        Calendar selected = (Calendar) currentDay.clone();
+        selected.set(Calendar.HOUR_OF_DAY, now.get(Calendar.HOUR_OF_DAY));
+        selected.set(Calendar.MINUTE, now.get(Calendar.MINUTE));
+        selected.set(Calendar.SECOND, now.get(Calendar.SECOND));
+        selected.set(Calendar.MILLISECOND, now.get(Calendar.MILLISECOND));
+        return selected.getTimeInMillis();
+    }
+
     private void logEmotion(String description) {
-        String dayKey = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(currentDay.getTime());
-        logsByDay.putIfAbsent(dayKey, new HashMap<>());
-        Map<String, Integer> counts = logsByDay.get(dayKey);
-
-        counts.put(description, counts.getOrDefault(description, 0) + 1);
+        long timestamp = buildTimestampForSelectedDay();
+        dbHelper.insertEvent(description, timestamp);
         updatePieChart();
-
-        long timestamp = System.currentTimeMillis();
-        String logLine = description + " at " + new Date(timestamp) + "\n";
-        txtConsole.append(logLine);
-        final ScrollView scrollView = findViewById(R.id.scrollable_console);
-        scrollView.post(() -> scrollView.fullScroll(View.FOCUS_DOWN));
     }
 
     private void setupPieChart() {
@@ -74,8 +75,9 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void updatePieChart() {
-        String dayKey = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(currentDay.getTime());
-        Map<String, Integer> counts = logsByDay.getOrDefault(dayKey, new HashMap<>());
+        long startMillis = DateState.getStartOfDayMillis(currentDay);
+        long endMillis = DateState.getEndOfDayMillis(currentDay);
+        Map<String, Integer> counts = dbHelper.getCountsForDay(startMillis, endMillis);
 
         List<PieEntry> entries = new ArrayList<>();
         for (Map.Entry<String, Integer> entry : counts.entrySet()) {
@@ -88,6 +90,7 @@ public class MainActivity extends AppCompatActivity {
                 ContextCompat.getColor(this, R.color.pie_burnt_caramel),
                 ContextCompat.getColor(this, R.color.pie_forest_moss),
                 ContextCompat.getColor(this, R.color.pie_black_forest),
+                ContextCompat.getColor(this, R.color.pie_dark_teal),
                 ContextCompat.getColor(this, R.color.pie_dark_amethyst),
                 ContextCompat.getColor(this, R.color.pie_deep_purple),
                 ContextCompat.getColor(this, R.color.pie_cherry_rose)
@@ -109,15 +112,15 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void loadLogsForDay() {
-        String dayKey = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(currentDay.getTime());
-
-        Map<String, Integer> counts = logsByDay.getOrDefault(dayKey, new HashMap<>());
         updatePieChart();
+    }
 
-        txtConsole.setText("");
-        if (counts.isEmpty()){
-            txtConsole.append("No logs for this day yet\n");
-        }
+    @Override
+    protected void onResume() {
+        super.onResume();
+        currentDay = DateState.getCurrentDay();
+        updateDayTitle();
+        loadLogsForDay();
     }
 
     @Override
@@ -131,8 +134,8 @@ public class MainActivity extends AppCompatActivity {
         View decorView = window.getDecorView();
         decorView.setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
 
-        txtConsole = findViewById(R.id.txtConsole);
-        txtConsole.setMovementMethod(new ScrollingMovementMethod());
+        dbHelper = new EmotionDbHelper(this);
+        currentDay = DateState.getCurrentDay();
         pieChart = findViewById(R.id.pieChart);
 
         setupPieChart();
@@ -145,30 +148,43 @@ public class MainActivity extends AppCompatActivity {
         legend.setOrientation(Legend.LegendOrientation.HORIZONTAL);
         legend.setDrawInside(false);
 
-        setupEmoji(findViewById(R.id.btnEyebrow), ContextCompat.getString(this, R.string.pie_eyebrow));
-        setupEmoji(findViewById(R.id.btnSkull), ContextCompat.getString(this, R.string.pie_skull));
-        setupEmoji(findViewById(R.id.btnDuck), ContextCompat.getString(this, R.string.pie_duck));
-        setupEmoji(findViewById(R.id.btnSideEyes), ContextCompat.getString(this, R.string.pie_side_eyes));
-        setupEmoji(findViewById(R.id.btnHundred), ContextCompat.getString(this, R.string.pie_hundred));
-        setupEmoji(findViewById(R.id.btnIce), ContextCompat.getString(this, R.string.pie_ice));
-        setupEmoji(findViewById(R.id.btnSalute), ContextCompat.getString(this, R.string.pie_salute));
-        setupEmoji(findViewById(R.id.btnItalianHandGesture), ContextCompat.getString(this, R.string.pie_italian_hand_gesture));
+        for (Emoticon emoticon : EmoticonCatalog.getAll()) {
+            TextView emojiView = findViewById(emoticon.getButtonId());
+            if (emojiView != null) {
+                setupEmoji(emojiView, getString(emoticon.getLabelResId()));
+            }
+        }
 
         updateDayTitle();
+        loadLogsForDay();
 
         Button btnPrev = findViewById(R.id.btnPrevDayDate);
         Button btnNext = findViewById(R.id.btnNextDayDate);
+        Button btnViewEvents = findViewById(R.id.btnViewEvents);
+        Button btnViewSummary = findViewById(R.id.btnViewSummary);
 
         btnPrev.setOnClickListener(v -> {
             currentDay.add(Calendar.DAY_OF_MONTH, -1);
+            DateState.setCurrentDay(currentDay);
             updateDayTitle();
             loadLogsForDay();
         });
 
         btnNext.setOnClickListener(v -> {
             currentDay.add(Calendar.DAY_OF_MONTH, 1);
+            DateState.setCurrentDay(currentDay);
             updateDayTitle();
             loadLogsForDay();
+        });
+
+        btnViewEvents.setOnClickListener(v -> {
+            Intent intent = new Intent(this, EmotionLogsActivity.class);
+            startActivity(intent);
+        });
+
+        btnViewSummary.setOnClickListener(v -> {
+            Intent intent = new Intent(this, SummaryActivity.class);
+            startActivity(intent);
         });
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
